@@ -2,47 +2,34 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
+use App\Models\Livre;
+use App\Http\Resources\LivreResource;
 
 class LivreController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
     public function index()
     {
-        //
+        return LivreResource::collection(Livre::all());
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function show($id)
     {
-        //
-    }
+        $livre = Livre::find($id);
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(string $id)
-    {
-        //
-    }
+        if (!$livre) {
+            return response()->json([
+                'message' => 'Livre introuvable'
+            ], 404);
+        }
 
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, string $id)
-    {
-        //
+        return new LivreResource($livre);
     }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(string $id)
+    public function store(StoreLivreRequest $request)
     {
-        //
+        $livre = Livre::create($request->validated());
+
+        return (new LivreResource($livre))
+            ->response()
+            ->setStatusCode(201);
     }
 }
