@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Livre;
 use App\Http\Resources\LivreResource;
 use App\Http\Requests\UpdateLivreRequest;
+use App\Http\Requests\StoreLivreRequest;
 
 class LivreController extends Controller
 {
